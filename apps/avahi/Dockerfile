@@ -1,4 +1,4 @@
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 # https://github.com/flungo-docker/avahi
 
 ARG VERSION
