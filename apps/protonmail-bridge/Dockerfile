@@ -14,7 +14,10 @@ RUN set -eux; \
     test -n "${VERSION}"; \
     apt-get update; \
     apt-get install -y --no-install-recommends ca-certificates curl gnupg; \
-    base=https://proton.me/download/bridge; \
+    # The GitHub release (the version latest.py reads) has the signed .deb as an
+    # asset; proton.me's download server gets it days later, so building from
+    # there 404s until then. The pinned fingerprint makes the source irrelevant.
+    base="https://github.com/ProtonMail/proton-bridge/releases/download/v${VERSION}"; \
     deb="protonmail-bridge_${VERSION}-1_amd64.deb"; \
     cd /tmp; \
     curl -fsSLO "${base}/${deb}"; \
